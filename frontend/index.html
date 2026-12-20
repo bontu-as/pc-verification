@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital PC Verification System — Security Officer Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      try {
+        var session = sessionStorage.getItem('dpvs_officer_session');
+        if (session) {
+          window.location.replace('pages/scan-pc.html');
+          return;
+        }
+      } catch (e) {
+        // Fallback to login page if storage is unavailable
+      }
+      window.location.replace('pages/login.html');
+    })();
+  </script>
+</head>
+<body class="app-body">
+  <main class="redirect-shell">
+    <div class="card redirect-card">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Digital PC Verification System</h1>
+          <p class="brand-subtitle">University Gate Security Portal</p>
+        </div>
+      </div>
+      <p class="text-muted">Redirecting to the Security Officer Portal&hellip;</p>
+      <div class="redirect-actions">
+        <a href="pages/login.html" class="btn btn-primary">Go to Officer Login</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
